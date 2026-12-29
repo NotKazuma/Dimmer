@@ -1,0 +1,19 @@
+<Window x:Class="Dimmer.SetupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dimmer Setup" ResizeMode="CanMinimize" SizeToContent="Height" Width="440" WindowStartupLocation="CenterScreen" Background="{StaticResource Plate}"
+        FontFamily="{StaticResource UiFont}" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <StackPanel Margin="28,24">
+    <StackPanel Orientation="Horizontal">
+      <Image x:Name="Logo" Width="48" Height="48"/>
+      <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+        <TextBlock Text="Dimmer" FontSize="26" Foreground="{StaticResource Ink}"/>
+        <TextBlock x:Name="Version" Style="{StaticResource Note}"/>
+      </StackPanel>
+    </StackPanel>
+    <TextBlock x:Name="Message" Style="{StaticResource Note}" FontSize="14" LineHeight="20" Margin="0,18,0,0" Text="A brightness slider for every screen, even the ones without brightness control."/>
+    <StackPanel x:Name="Options" Margin="0,20,0,0">
+      <CheckBox x:Name="Startup" Style="{StaticResource Rocker}" Content="Start with Windows" IsChecked="True" Margin="0,0,0,12"/>
+      <CheckBox x:Name="Desktop" Style="{StaticResource Rocker}" Content="Desktop shortcut" IsChecked="True"/>
+    </StackPanel>
+    <Button x:Name="Go" Style="{StaticResource PushButton}" Content="Install" HorizontalAlignment="Right" Margin="0,22,0,0" Click="Go_Click" IsDefault="True"/>
+  </StackPanel>
+</Window>

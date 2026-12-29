@@ -1,0 +1,20 @@
+<Window x:Class="Dimmer.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dimmer" ResizeMode="CanMinimize" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen" Background="{StaticResource Plate}"
+        FontFamily="{StaticResource UiFont}" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <StackPanel Orientation="Horizontal" Margin="20,24,28,24">
+    <ItemsControl x:Name="Columns" Focusable="False" VerticalAlignment="Center" ItemsPanel="{StaticResource Row}" ItemTemplate="{StaticResource Column}"/>
+    <!-- A line cut into the plate -->
+    <Border Width="2" Margin="20,0,28,0" Background="#AEB6B8" BorderBrush="#FFFFFF" BorderThickness="0,0,1,0"/>
+    <DockPanel Width="286">
+      <TextBlock x:Name="Version" DockPanel.Dock="Bottom" Style="{StaticResource Note}" FontSize="12"/>
+      <StackPanel>
+        <CheckBox x:Name="Startup" Style="{StaticResource Rocker}" Content="Start with Windows" Checked="Startup_Changed" Unchecked="Startup_Changed"/>
+        <TextBlock Style="{StaticResource Note}" Margin="58,2,0,20" Text="Brings your dimming back at sign-in."/>
+        <CheckBox x:Name="Stay" Style="{StaticResource Rocker}" Content="Stay in the tray when closed" Checked="Stay_Changed" Unchecked="Stay_Changed"/>
+        <TextBlock Style="{StaticResource Note}" Margin="58,2,0,20" Text="If Dimmer quits, screens dimmed by software go back to full brightness."/>
+        <CheckBox x:Name="Shortcuts" Style="{StaticResource Rocker}" Content="Shortcut keys" Checked="Shortcuts_Changed" Unchecked="Shortcuts_Changed"/>
+        <TextBlock Style="{StaticResource Note}" Margin="58,2,0,20" Text="{Binding Note}"/>
+      </StackPanel>
+    </DockPanel>
+  </StackPanel>
+</Window>
