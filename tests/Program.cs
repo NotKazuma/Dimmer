@@ -28,6 +28,19 @@ Check("the screen never goes fully black", Curve.SafeOpacity(0) <= Curve.MaxOpac
 Check("a display path maps to its WMI name", Displays.InstanceName(@"\\?\DISPLAY#AUO61ED#5&255cae9b&0&UID4354#{e6f07b5f}") == @"DISPLAY\AUO61ED\5&255cae9b&0&UID4354_");
 Check("a USB adapter is named USB even when it reports HDMI", Displays.ConnectionName(5, "MacroSilicon USB Display") == "USB");
 
+Display Usb(string port, string name = "USB") => new($@"\\?\DISPLAY#IPS1850#{port}&0&UID256#{{e6f07b5f}}", name, @"\\.\DISPLAY5", default, null, 100);
+var settings = new Settings();
+Check("a new screen starts at full brightness", settings.LevelOf(Usb("9&2f4f56fe")) == 100);
+settings.Levels[Usb("9&2f4f56fe").Path] = 76;
+Check("a level saved by 1.0.0 is found again on another USB port", settings.LevelOf(Usb("9&8cd360a")) == 76);
+settings.Levels[Usb("9&8cd360a").Path] = 100;
+Check("a 100 that 1.0.0 wrote after forgetting doesn't win", settings.LevelOf(Usb("9&8cd360a")) == 76);
+settings.Remember(Usb("9&8cd360a"), 40);
+Check("a level survives moving the USB adapter", settings.LevelOf(Usb("9&edcd400")) == 40);
+Check("the 1.0.0 entries are replaced", settings.Levels.Count == 1);
+settings.Remember(Usb("9&1", "USB 1"), 30); settings.Remember(Usb("9&2", "USB 2"), 60);
+Check("two monitors of one model keep their own levels", settings.LevelOf(Usb("9&1", "USB 1")) == 30 && settings.LevelOf(Usb("9&2", "USB 2")) == 60);
+
 var written = new List<int>();
 var writer = new LatestWins(v => { Thread.Sleep(20); lock (written) written.Add(v); });
 for (int i = 0; i <= 100; i++) writer.Post(i);

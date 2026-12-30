@@ -2,7 +2,13 @@ using System.Runtime.InteropServices;
 namespace Dimmer;
 
 /// A connected screen. Backend is null when it takes no brightness commands and needs the overlay.
-public record Display(string Id, string Name, string Device, Native.Rect Bounds, IBackend? Backend, int Level);
+public record Display(string Path, string Name, string Device, Native.Rect Bounds, IBackend? Backend, int Level)
+{
+    /// What the monitor calls its model, such as IPS1850.
+    public string Model => Path.Split('#') is [_, var model, ..] ? model : Path;
+    /// Names the screen in the settings. Path won't do: it includes the port, so it changes when a USB adapter is moved.
+    public string SaveName => $"{Model} {Name}";
+}
 
 public static class Displays
 {

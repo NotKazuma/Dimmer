@@ -6,7 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../src/Curve.cs;../src/Native.cs;../src/Backends.cs;../src/Displays.cs" />
+    <Compile Include="../src/Curve.cs;../src/Native.cs;../src/Backends.cs;../src/Displays.cs;../src/Settings.cs;../src/Paths.cs" />
     <PackageReference Include="System.Management" Version="10.0.0" />
+    <Using Include="System.IO" />
+    <Using Include="System.Diagnostics" />
   </ItemGroup>
 </Project>

@@ -18,7 +18,7 @@ public sealed class Screen : INotifyPropertyChanged, IDisposable
         else { overlay = new(display.Bounds); overlay.SetLevel(level); }
     }
 
-    public string Id => display.Id;
+    public Display Display => display;
     public string Name => display.Name;
     public string Device => display.Device;
     public string Method => display.Backend?.Method ?? "Software";
@@ -77,7 +77,7 @@ public sealed class ScreenList
                 var found = await Task.Run(Displays.Find);
                 var old = All.ToList();
                 All.Clear();
-                foreach (var d in found) All.Add(new(d, d.Backend == null ? settings.Levels.GetValueOrDefault(d.Id, 100) : d.Level, Changed));
+                foreach (var d in found) All.Add(new(d, d.Backend == null ? settings.LevelOf(d) : d.Level, Changed));
                 foreach (var s in old) s.Dispose(); // after the new overlays are up, so a dimmed screen doesn't flash bright
             } while (findAgain);
         }
@@ -99,7 +99,7 @@ public sealed class ScreenList
     public void Save()
     {
         saveSoon.Stop();
-        foreach (var s in All) if (s.IsSoftware) settings.Levels[s.Id] = s.Level;
+        foreach (var s in All) if (s.IsSoftware) settings.Remember(s.Display, s.Level);
         settings.Save();
     }
 }
