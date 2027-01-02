@@ -74,6 +74,10 @@ public static class Native
     public static readonly IntPtr Topmost = -1;
     public const uint NoSize = 1, NoMove = 2, NoActivate = 0x10;
     [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int w, int h, uint flags);
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] public static extern IntPtr GetWindowLong(IntPtr window, int index);
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] public static extern IntPtr SetWindowLong(IntPtr window, int index, IntPtr value);
+    public const int ExStyle = -20;
+    public const int ClickThrough = 0x20 | 0x80 | 0x8000000; // clicks pass through, not in Alt+Tab, never focused
     public delegate void WinEventProc(IntPtr hook, uint evt, IntPtr window, int obj, int child, uint thread, uint time);
     [DllImport("user32.dll")] public static extern IntPtr SetWinEventHook(uint min, uint max, IntPtr module, WinEventProc proc, uint process, uint thread, uint flags);
     [DllImport("user32.dll")] public static extern bool UnhookWinEvent(IntPtr hook);
@@ -81,4 +85,6 @@ public static class Native
     // Hotkeys
     [DllImport("user32.dll")] public static extern bool RegisterHotKey(IntPtr window, int id, uint modifiers, uint key);
     [DllImport("user32.dll")] public static extern bool UnregisterHotKey(IntPtr window, int id);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern uint MapVirtualKey(uint key, uint type);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetKeyNameText(int scanCode, [Out] char[] name, int size);
 }

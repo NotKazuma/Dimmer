@@ -36,9 +36,9 @@ sealed class Overlay : Form
         base.WndProc(ref m);
     }
 
-    public void SetLevel(int level)
+    public void Darken(double opacity)
     {
-        Opacity = Curve.SafeOpacity(level);
+        Opacity = opacity;
         if (Opacity == 0) { Hide(); return; }
         if (!Visible) Show();
         Native.SetWindowPos(Handle, Native.Topmost, area.Left, area.Top, area.Right - area.Left, area.Bottom - area.Top, Native.NoActivate);

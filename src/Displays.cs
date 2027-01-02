@@ -2,12 +2,16 @@ using System.Runtime.InteropServices;
 namespace Dimmer;
 
 /// A connected screen. Backend is null when it takes no brightness commands and needs the overlay.
+/// Level is what the backlight reports, 0 to 100.
 public record Display(string Path, string Name, string Device, Native.Rect Bounds, IBackend? Backend, int Level)
 {
     /// What the monitor calls its model, such as IPS1850.
     public string Model => Path.Split('#') is [_, var model, ..] ? model : Path;
     /// Names the screen in the settings. Path won't do: it includes the port, so it changes when a USB adapter is moved.
-    public string SaveName => $"{Model} {Name}";
+    /// The two kinds are kept apart, so a backlight's level is never used as extra darkness when its monitor is slow to answer.
+    public string SaveName => Backend == null ? SoftwareName : BacklightName;
+    public string SoftwareName => $"{Model} {Name}";
+    public string BacklightName => $"{Model} {Name} backlight";
 }
 
 public static class Displays

@@ -5,7 +5,7 @@
     <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="3" Direction="270" Opacity="0.45"/></Border.Effect>
     <StackPanel Margin="14,16,14,14">
       <ItemsControl x:Name="Columns" HorizontalAlignment="Center" Focusable="False" ItemsPanel="{StaticResource Row}" ItemTemplate="{StaticResource Column}"/>
-      <TextBlock Text="{Binding Note}" Style="{StaticResource Note}" FontSize="12" TextAlignment="Center" MaxWidth="210" Margin="0,14,0,0"/>
+      <TextBlock Text="{Binding Note}" Style="{StaticResource Note}" FontSize="12" TextAlignment="Center" MaxWidth="260" Margin="0,14,0,0"/>
     </StackPanel>
   </Border>
 </Window>

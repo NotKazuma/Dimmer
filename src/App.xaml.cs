@@ -39,7 +39,9 @@ public partial class App : Application
         }
 
         screens = new(settings);
-        hotkeys = new(screens.StepUnderMouse) { On = settings.Shortcuts };
+        var meter = new Meter();
+        hotkeys = new(settings, step => { if (screens.StepUnderMouse(step) is { } s) meter.ShowFor(s); });
+        hotkeys.Apply();
         main = new(screens, settings, hotkeys, WindowClosed);
         var popup = new Popup(screens, hotkeys);
         Listen("Open", main.BringUp);
@@ -61,6 +63,11 @@ public partial class App : Application
         settle.Tick += async (_, _) => { settle.Stop(); await screens.Refresh(); };
         SystemEvents.DisplaySettingsChanged += (_, _) => Dispatcher.BeginInvoke(() => { settle.Stop(); settle.Start(); });
 
+        // Looking at the clock now and then also covers waking from sleep, and a screen that was off when night began.
+        var clock = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
+        clock.Tick += (_, _) => _ = screens.Tick();
+        clock.Start();
+
         await screens.Refresh();
         if (!Has("--tray")) main.BringUp();
     }
@@ -80,10 +87,10 @@ public partial class App : Application
         tray!.ShowBalloonTip(5000, "Dimmer is still running", "Click this icon for the sliders. Right-click it to exit.", Forms.ToolTipIcon.None);
     }
 
-    /// Scrolling anywhere on a screen's column moves its slider. Used by the Column template.
+    /// Scrolling anywhere on a column moves its slider. Used by the Column template.
     void Column_Wheel(object sender, MouseWheelEventArgs e)
     {
-        if (((FrameworkElement)sender).DataContext is Screen s) s.Level += Math.Sign(e.Delta) * 5;
+        if (((FrameworkElement)sender).DataContext is ISlider s) s.Level += Math.Sign(e.Delta) * 5;
         e.Handled = true;
     }
 

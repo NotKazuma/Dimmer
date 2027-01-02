@@ -11,7 +11,7 @@ public partial class Popup : Window
     {
         InitializeComponent();
         this.screens = screens;
-        Columns.ItemsSource = screens.All;
+        Columns.ItemsSource = screens.Sliders;
         DataContext = hotkeys;
         SizeChanged += (_, _) => { if (IsVisible) KeepOnScreen(); };
         Deactivated += (_, _) => Close(this);

@@ -10,21 +10,28 @@
 Some monitors ignore every brightness command, especially cheap ones and anything on a USB display adapter. Dimmer gives them a
 slider anyway. Screens that do have a real brightness control get that instead, all in one small Windows app.
 
-![The Dimmer window, with sliders for a laptop, an HDMI and a USB screen next to three settings](docs/img/window.png)
+![The Dimmer window, with a slider for each screen and one for all of them, next to the settings](docs/img/window.png)
 
 ## Using it
 
-<img src="docs/img/popup.png" width="300" align="right" alt="The tray popup with one slider per screen">
+<img src="docs/img/popup.png" width="300" align="right" alt="The tray popup with a slider for each screen and one for all of them">
 
 - **Click the tray icon** for the sliders. Drag one, scroll over it, or use the arrow keys.
-- **Press Ctrl+Alt+Page Up / Page Down** in any app to change the screen your mouse is on.
-- **Open the window** for the settings: start with Windows, stay in the tray, and the shortcut keys.
+- **Press Ctrl+Alt+Page Up / Page Down** in any app to change the screen your mouse is on. A small meter shows the new level.
+- **Move them all at once** with the *All* slider. Each screen keeps its share of the brightness.
+- **Open the window** for the settings: dim at night, pick other shortcut keys, start with Windows, and stay in the tray.
 
-Plug in or unplug a screen and the sliders follow. Dimmer remembers the level of each screen it dims by software.
+Plug in or unplug a screen and the sliders follow. Dimmer remembers the level of each one.
 
 It uses next to no processor time while it sits in the tray.
 
 <br clear="right">
+
+## Dimming at night
+
+Switch on **Dim at night** and choose the hours. The first night, each screen goes to half its level. Move a slider while it's night and
+Dimmer uses that level every night from then on; your day levels come back in the morning. A monitor that is off when night begins is
+dimmed once it's back on.
 
 ## How each screen is dimmed
 
@@ -36,8 +43,11 @@ Dimmer picks the best method a screen accepts. The word under each slider tells 
 | Monitor that takes commands (DDC/CI) | Backlight | The real backlight, over the video cable |
 | Anything else, such as USB display adapters | Software | A black, see-through layer that clicks pass straight through |
 
+**Darker than the monitor allows.** Many monitors are still bright at their lowest setting. On screens with a real backlight, 20 on the
+slider is that lowest setting. Below 20, Dimmer adds the software layer on top, and the word under the slider says *Extra dark*.
+
 **Why 50 looks like 50 on both.** Halving a pixel's value doesn't halve its light: on a typical monitor only about 22% is left. Dimmer
-corrects for that, so a software-dimmed screen at 50 gives off about half its light, much like a backlight at 50.
+corrects for that, so a software-dimmed screen at 50 gives off about half its light.
 
 ## Install
 
@@ -51,7 +61,7 @@ To update, run a newer setup. To remove it, use *Windows Settings > Apps*. Dimme
 
 ## Known limits
 
-Software dimming darkens the picture, not the lamp behind it. On those screens:
+Software dimming darkens the picture, not the lamp behind it. On those screens, and on any that is *Extra dark*:
 
 - Black still looks as grey as before, and you don't save any power.
 - Screenshots come out darker too.

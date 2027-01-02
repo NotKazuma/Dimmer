@@ -14,7 +14,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <!-- The manifest sets DPI awareness, because this is a WPF app that only borrows a few WinForms parts -->
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
     <Product>Dimmer</Product>
     <AssemblyTitle>Dimmer</AssemblyTitle>
   </PropertyGroup>
